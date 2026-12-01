@@ -317,7 +317,7 @@ h2 em {
     color: var(--gold);
 }
 
-/* MAIN SCENE - SHORTER HEIGHT */
+/* MAIN SCENE */
 
 .scene {
     position: relative;
@@ -461,7 +461,7 @@ h2 em {
     background: #211e23;
 }
 
-/* FACE DETAILS */
+/* FACE DETAILS - TWO CLEAR EYES */
 
 .face-details {
     position: absolute;
@@ -469,22 +469,24 @@ h2 em {
     z-index: 5;
     opacity: 1;
     transition: opacity .5s;
+    pointer-events: none;
 }
 
+/* Two separate eyes */
 .face-details:before {
     content: "";
     position: absolute;
     top: 27px;
-    left: 11px;
-    width: 25px;
-    height: 4px;
-    border-top: 2px solid #49302c;
-    border-bottom: 2px solid #49302c;
+    left: 12px;
+    width: 23px;
+    height: 5px;
     background:
-        radial-gradient(circle, #392421 1.5px, transparent 2px)
-        2px 0 / 20px 4px repeat-x;
+        radial-gradient(circle at 2px 2px, #392421 0 2px, transparent 2.5px),
+        radial-gradient(circle at 21px 2px, #392421 0 2px, transparent 2.5px);
+    background-repeat: no-repeat;
 }
 
+/* Mouth */
 .face-details:after {
     content: "";
     position: absolute;
@@ -732,13 +734,17 @@ h2 em {
 
 .gift-sweater {
     position: absolute;
-    z-index: 8;
-    left: 110px;
-    top: 88px;
+    z-index: 10;
+
+    /* Starts near the boy's outstretched hand */
+    left: calc(50% - 100px);
+    top: calc(100% - 12% - 330px + 95px);
+
     width: 140px;
     height: 100px;
     opacity: 0;
-    transform: translate(0, 0) rotate(-8deg);
+    transform: translate(0, 0) rotate(-8deg) scale(.9);
+    transform-origin: center center;
     pointer-events: none;
 }
 
@@ -828,10 +834,9 @@ h2 em {
 
 /* --------------------------------------------------
    ANIMATION STATES
-   JavaScript will add/remove these classes on .world
 -------------------------------------------------- */
 
-/* 1. WALKING TOGETHER - BACK VIEW */
+/* WALKING TOGETHER - BACK VIEW */
 
 .world.walking .couple {
     transform: translateX(-50%) scale(.88);
@@ -872,8 +877,6 @@ h2 em {
     }
 }
 
-/* Rear-view hair covers facial details */
-
 .world.walking .face-details {
     opacity: 0;
 }
@@ -883,7 +886,7 @@ h2 em {
     transform: rotateY(180deg);
 }
 
-/* 2. THEY STOP WALKING */
+/* THEY STOP WALKING */
 
 .world.stopped .person {
     animation: breath 4s ease-in-out infinite;
@@ -897,7 +900,7 @@ h2 em {
     animation-delay: -2s;
 }
 
-/* 3. CAMERA TURNS TOWARD THEM */
+/* CAMERA TURNS TOWARD THEM */
 
 .world.front-view .person {
     transform: rotateY(0deg);
@@ -919,7 +922,7 @@ h2 em {
     transform: rotate(0deg);
 }
 
-/* 4. GIRL LOOKS SAD */
+/* GIRL LOOKS SAD */
 
 .world.sad .girl .face-details:after {
     top: 42px;
@@ -937,40 +940,57 @@ h2 em {
     translate: 0 2px;
 }
 
-/* 5. BOY OFFERS THE SWEATER */
+/* BOY OFFERS THE SWEATER */
 
 .world.gifting .boy .arm-right {
     transform: rotate(-95deg);
 }
 
+/* Girl reaches out to receive it */
+.world.gifting .girl .arm-left {
+    transform: rotate(45deg);
+}
+
+/* Sweater travels horizontally from boy to girl */
 .world.gifting .gift-sweater {
-    opacity: 1;
-    animation: handOver 3.8s cubic-bezier(.2, .7, .2, 1) forwards;
+    animation: handOver 3.8s cubic-bezier(.35, .05, .25, 1) forwards;
 }
 
 @keyframes handOver {
     0% {
-        transform: translate(0, 0) rotate(-8deg);
         opacity: 0;
+        transform: translate(0, 0) rotate(-8deg) scale(.9);
     }
-    15% {
+
+    12% {
         opacity: 1;
+        transform: translate(0, 0) rotate(-4deg) scale(1);
     }
-    55% {
-        transform: translate(55px, 35px) rotate(8deg);
-    }
-    78% {
-        transform: translate(105px, 90px) rotate(2deg);
+
+    38% {
         opacity: 1;
+        transform: translate(35px, 3px) rotate(3deg) scale(1);
     }
+
+    68% {
+        opacity: 1;
+        transform: translate(78px, 7px) rotate(5deg) scale(.98);
+    }
+
+    88% {
+        opacity: 1;
+        transform: translate(108px, 9px) rotate(1deg) scale(.94);
+    }
+
     100% {
-        transform: translate(112px, 105px) rotate(0);
         opacity: 0;
+        transform: translate(112px, 10px) rotate(0deg) scale(.9);
     }
 }
 
+/* Girl puts on the sweater after receiving it */
 .world.gifting .sweater-on {
-    animation: putOn 1.4s 2.5s forwards;
+    animation: putOn 1.4s 3s ease forwards;
 }
 
 @keyframes putOn {
@@ -978,6 +998,12 @@ h2 em {
         opacity: 0;
         transform: translateY(-8px) scale(.8);
     }
+
+    70% {
+        opacity: 1;
+        transform: translateY(2px) scale(1.04);
+    }
+
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1005,10 +1031,12 @@ h2 em {
         translate: 0 0;
         rotate: 0deg;
     }
+
     45% {
         translate: 0 -25px;
         rotate: -5deg;
     }
+
     70% {
         translate: 0 -12px;
         rotate: 4deg;
@@ -1051,7 +1079,7 @@ h2 em {
     width: 330px;
 }
 
-/* SPARKLE AND CAPTION TIMING */
+/* SPARKLES AND CAPTIONS */
 
 .world.gifting .sparkles {
     animation: twinkle 2s 3s forwards;
@@ -1062,10 +1090,12 @@ h2 em {
         opacity: 0;
         transform: scale(.5);
     }
+
     30%, 75% {
         opacity: 1;
         transform: scale(1.2);
     }
+
     100% {
         opacity: 0;
         transform: scale(.7);
@@ -1087,6 +1117,7 @@ h2 em {
         transform: scale(.8);
         opacity: .5;
     }
+
     50% {
         transform: scale(1.3);
         opacity: 1;
@@ -1310,6 +1341,11 @@ footer {
 
     .lamp-glow {
         height: 480px;
+    }
+
+    .gift-sweater {
+        left: calc(50% - 95px);
+        top: calc(100% - 12% - 330px + 95px);
     }
 }
 
