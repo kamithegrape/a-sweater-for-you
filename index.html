@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131e">
+  <meta name="description" content="A little winter gift, made with love.">
+  <title>A Sweater for You ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <main class="world" id="world">
+    <div class="moon"></div>
+    <div class="distant-city" aria-hidden="true"></div>
+    <div class="street"></div>
+    <div class="lamp-glow"></div>
+    <div class="lamp" aria-hidden="true">
+      <div class="lamp-head"><span></span></div><div class="lamp-post"></div><div class="lamp-base"></div>
+    </div>
+
+    <header class="topline">
+      <span class="tiny-star">✦</span>
+      <span>DECEMBER 3RD · A LITTLE SOMETHING FOR YOU</span>
+      <span class="tiny-star">✦</span>
+    </header>
+
+    <section class="intro" id="intro">
+      <p class="eyebrow">A WINTER NIGHT, JUST FOR YOU</p>
+      <h1>It's getting<br><em>a little cold</em> outside.</h1>
+      <p class="intro-copy">I couldn't hand you a sweater in person…<br>so I made you a little one here.</p>
+      <button class="begin-button" id="begin">Come a little closer <span>↗</span></button>
+    </section>
+
+    <section class="scene" id="scene" aria-label="A boy gives a girl his sweater">
+      <div class="spotlight"></div>
+      <div class="ground-shadow"></div>
+      <div class="couple">
+        <div class="person boy" id="boy">
+          <div class="head"><div class="hair"></div></div>
+          <div class="neck"></div>
+          <div class="torso"><div class="shirt"></div><div class="arm arm-left"></div><div class="arm arm-right"></div></div>
+          <div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <div class="shoe shoe-left"></div><div class="shoe shoe-right"></div>
+        </div>
+        <div class="person girl" id="girl">
+          <div class="hair-back"></div>
+          <div class="head"><div class="hair girl-hair"></div></div>
+          <div class="neck"></div>
+          <div class="torso"><div class="shirt"></div><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="sweater-on" id="sweaterOn"></div></div>
+          <div class="skirt"></div><div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <div class="shoe shoe-left"></div><div class="shoe shoe-right"></div>
+        </div>
+        <div class="gift-sweater" id="giftSweater" aria-hidden="true">
+          <div class="sleeve sleeve-a"></div><div class="sweater-body"><i></i><i></i><i></i></div><div class="sleeve sleeve-b"></div>
+        </div>
+        <div class="sparkles" id="sparkles">✦　·　✧</div>
+      </div>
+      <p class="scene-caption" id="sceneCaption">Some things are better when they're shared.</p>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="letter-rule"><span>✦</span></div>
+      <p class="eyebrow">A SWEATER, FROM ME TO YOU</p>
+      <h2>For the days<br>you need a little <em>warmth.</em></h2>
+      <p class="letter-copy">If I could, I'd be there to put my hoodie around your shoulders, make sure your hands are warm, and walk beside you until the cold doesn't feel so cold anymore.</p>
+      <p class="letter-copy">Since I can't give you the actual sweater, here's a virtual one. Imagine it oversized, impossibly soft, and carrying the warmest hug.</p>
+      <p class="signoff">Keep warm, Zaifi. <span>♡</span></p>
+      <div class="end-note">made for you, with all the little things i couldn't say in person</div>
+      <button class="replay" id="replay">↻ &nbsp; Watch it again</button>
+    </section>
+
+    <div class="music-control">
+      <button id="musicToggle" class="music-button" aria-label="Play Heather">♫ <span id="musicLabel">Play Heather</span></button>
+      <span class="music-hint">soundtrack for this little moment</span>
+    </div>
+    <div class="spotify-wrap" id="spotifyWrap" aria-hidden="true">
+      <iframe title="Heather by Conan Gray on Spotify" src="https://open.spotify.com/embed/track/4xqrdfXkTW4T0RauPLv3WA?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <footer>✦ &nbsp; a small virtual sweater for a very special person &nbsp; ✦</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
